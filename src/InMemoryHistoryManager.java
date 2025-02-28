@@ -20,7 +20,6 @@ public class InMemoryHistoryManager implements HistoryManager {
             return;
         }
         remove(task.getId());
-        linkLast(task);
         nodeMap.put(task.getId(), last);
     }
   
