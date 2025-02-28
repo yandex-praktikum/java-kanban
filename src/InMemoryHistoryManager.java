@@ -19,10 +19,9 @@ public class InMemoryHistoryManager implements HistoryManager {
         if (task == null) {
             return;
         }
-        historyTasks.add(task);
-        if (historyTasks.size() > HISTORY_TASKS_SIZE) {
-            historyTasks.removeFirst();
-        }
+        remove(task.getId());
+        linkLast(task);
+        nodeMap.put(task.getId(), last);
     }
   
   
