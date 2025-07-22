@@ -13,6 +13,8 @@ import java.util.List;
 
 public interface HistoryManager {
     void add(@NonNull Task task);
+
     void remove(int id);
+
     List<Task> getHistory();
 }

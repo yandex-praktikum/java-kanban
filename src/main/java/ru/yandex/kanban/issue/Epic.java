@@ -1,11 +1,10 @@
 package ru.yandex.kanban.issue;
 
-import lombok.Getter;
-import lombok.NonNull;
-
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
+import lombok.Getter;
+import lombok.NonNull;
 
 @Getter
 public class Epic extends Task implements Cloneable {
@@ -21,16 +20,19 @@ public class Epic extends Task implements Cloneable {
 
     public void addSubtaskId(@NonNull Integer subtaskId) {
         if (Objects.equals(subtaskId, this.getId()))
-            throw new IllegalArgumentException("addSubtaskId: Subtask не может быть Epic'ом: " + subtaskId);
+            throw new IllegalArgumentException("addSubtaskId: Subtask не может быть Epic'ом: "
+                    + subtaskId);
 
         dependentSubtaskIds.add(subtaskId);
     }
 
     public void removeSubtaskId(@NonNull Integer subtaskId) {
-        if (dependentSubtaskIds.contains(subtaskId))
+        if (dependentSubtaskIds.contains(subtaskId)) {
             dependentSubtaskIds.remove(subtaskId);
-        else
-            throw new IllegalArgumentException("removeSubtaskId: Subtask для удаления не найден " + subtaskId);
+        } else {
+            throw new IllegalArgumentException("removeSubtaskId: Subtask для удаления не найден "
+                    + subtaskId);
+        }
 
     }
 

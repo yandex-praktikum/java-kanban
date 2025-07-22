@@ -1,11 +1,11 @@
 package ru.yandex.kanban.service;
 
-import lombok.NonNull;
-import ru.yandex.kanban.issue.Task;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import lombok.NonNull;
+import ru.yandex.kanban.issue.Task;
 
 /**
  * Объявите класс InMemoryHistoryManager и перенесите в него часть кода для работы с
@@ -25,7 +25,6 @@ public class InMemoryHistoryManager implements HistoryManager {
     }
 
     private final Map<Integer, Node> nodeMap = new HashMap<>();
-    
     private Node head;
     private Node tail;
 
@@ -58,7 +57,7 @@ public class InMemoryHistoryManager implements HistoryManager {
 
     private void linkLast(Task task) {
         Node newNode = new Node(task);
-        
+
         if (tail == null) {
             head = tail = newNode;
         } else {
