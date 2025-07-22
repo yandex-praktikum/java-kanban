@@ -120,15 +120,15 @@ class InMemoryTaskManagerTest {
         Integer epicId = taskManager.createEpic(epic);
 
         Subtask orig = new Subtask(epicId, "Subtask", "Subtask", Status.NEW);
-        Subtask save_orig = orig.clone();
+        Subtask saveOrig = orig.clone();
 
         int id = taskManager.createSubtask(orig);
         Subtask fromManager = taskManager.getSubtaskById(id);
 
-        assertEquals(save_orig.getName(), fromManager.getName(), "Имя подзадачи изменилось");
-        assertEquals(save_orig.getDescription(), fromManager.getDescription(), "Описание подзадачи изменилось");
-        assertEquals(save_orig.getStatus(), fromManager.getStatus(), "Статус подзадачи изменился");
-        assertEquals(save_orig.getEpicId(), fromManager.getEpicId(), "EpicId подзадачи изменился");
+        assertEquals(saveOrig.getName(), fromManager.getName(), "Имя подзадачи изменилось");
+        assertEquals(saveOrig.getDescription(), fromManager.getDescription(), "Описание подзадачи изменилось");
+        assertEquals(saveOrig.getStatus(), fromManager.getStatus(), "Статус подзадачи изменился");
+        assertEquals(saveOrig.getEpicId(), fromManager.getEpicId(), "EpicId подзадачи изменился");
         assertNotNull(fromManager.getId(), "ID подзадачи не установлен");
     }
 
