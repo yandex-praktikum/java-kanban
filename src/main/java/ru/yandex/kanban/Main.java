@@ -1,6 +1,5 @@
 package ru.yandex.kanban;
 
-import lombok.val;
 import ru.yandex.kanban.issue.Epic;
 import ru.yandex.kanban.issue.Status;
 import ru.yandex.kanban.issue.Subtask;
@@ -12,7 +11,7 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("=== Пользовательский сценарий (необязательно) ===\n");
 
-        val taskManager = Managers.getDefault();
+        TaskManager taskManager = Managers.getDefault();
 
         // 1. Создайте две задачи, эпик с тремя подзадачами и эпик без подзадач
         System.out.println("1. Создание задач:");

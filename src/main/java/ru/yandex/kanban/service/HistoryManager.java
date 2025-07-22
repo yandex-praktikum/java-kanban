@@ -1,6 +1,5 @@
 package ru.yandex.kanban.service;
 
-import lombok.NonNull;
 import ru.yandex.kanban.issue.Task;
 
 import java.util.List;
@@ -12,7 +11,7 @@ import java.util.List;
  */
 
 public interface HistoryManager {
-    void add(@NonNull Task task);
+    void add(Task task);
 
     void remove(int id);
 

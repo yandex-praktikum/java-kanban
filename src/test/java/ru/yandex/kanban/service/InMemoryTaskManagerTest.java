@@ -154,7 +154,7 @@ class InMemoryTaskManagerTest {
         assertEquals(0, taskManager.getAllSubtasks().size());
         assertThrows(IllegalArgumentException.class, () -> taskManager.getSubtaskById(subtask1Id));
         assertThrows(IllegalArgumentException.class, () -> taskManager.getSubtaskById(subtask2Id));
-        assertThrows(IllegalArgumentException.class, () -> taskManager.getEpicById(epicId));
+        assertNull(taskManager.getEpicById(epicId));
     }
 
     @Test

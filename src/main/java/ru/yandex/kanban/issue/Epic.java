@@ -3,10 +3,7 @@ package ru.yandex.kanban.issue;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
-import lombok.Getter;
-import lombok.NonNull;
 
-@Getter
 public class Epic extends Task implements Cloneable {
     private final Set<Integer> dependentSubtaskIds = new HashSet<>();
 
@@ -18,7 +15,11 @@ public class Epic extends Task implements Cloneable {
         super(id, name, description, Status.NEW);
     }
 
-    public void addSubtaskId(@NonNull Integer subtaskId) {
+    public Set<Integer> getDependentSubtaskIds() {
+        return dependentSubtaskIds;
+    }
+
+    public void addSubtaskId(Integer subtaskId) {
         if (Objects.equals(subtaskId, this.getId()))
             throw new IllegalArgumentException("addSubtaskId: Subtask не может быть Epic'ом: "
                     + subtaskId);
@@ -26,11 +27,11 @@ public class Epic extends Task implements Cloneable {
         dependentSubtaskIds.add(subtaskId);
     }
 
-    public void removeSubtaskId(@NonNull Integer subtaskId) {
+    public void removeSubtaskId(Integer subtaskId) {
         if (dependentSubtaskIds.contains(subtaskId)) {
             dependentSubtaskIds.remove(subtaskId);
         } else {
-            throw new IllegalArgumentException("removeSubtaskId: Subtask для удаления не найден "
+            throw new IllegalArgumentException("removeSubtaskId: Subtask для удаления не найден "
                     + subtaskId);
         }
 

@@ -135,13 +135,13 @@ class TaskManagerTest {
     @Test
     void removeIssueById() {
         taskManager.removeTaskById(taskId1);
-        assertThrows(IllegalArgumentException.class, () -> this.taskManager.getTaskById(taskId1));
+        assertThrows(IllegalArgumentException.class, () -> taskManager.getTaskById(taskId1));
 
         taskManager.removeSubtaskById(subtaskId1);
-        assertThrows(IllegalArgumentException.class, () -> this.taskManager.getSubtaskById(subtaskId1));
+        assertThrows(IllegalArgumentException.class, () -> taskManager.getSubtaskById(subtaskId1));
 
         taskManager.removeEpicById(epicId1);
-        assertThrows(IllegalArgumentException.class, () -> this.taskManager.getEpicById(epicId1));
+        assertNull(taskManager.getEpicById(epicId1));
     }
 
     @Test

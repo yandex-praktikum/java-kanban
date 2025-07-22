@@ -1,7 +1,5 @@
 package ru.yandex.kanban.service;
 
-import lombok.NonNull;
-import lombok.val;
 import ru.yandex.kanban.issue.Epic;
 import ru.yandex.kanban.issue.Status;
 import ru.yandex.kanban.issue.Subtask;
@@ -33,17 +31,17 @@ public class InMemoryTaskManager implements TaskManager {
 
     // Добавлена читаемость
     private void refreshEpicStatusById(int epicId) {
-        val epic = epics.get(epicId);
+        Epic epic = epics.get(epicId);
         if (epic == null)
             throw new RuntimeException("Ошибка refreshEpicStatusById: Epic не найден " + epicId);
 
-        val subtaskIds = epic.getDependentSubtaskIds();
+        var subtaskIds = epic.getDependentSubtaskIds();
         if (subtaskIds == null || subtaskIds.isEmpty()) {
             epic.setStatus(Status.NEW);
             return;
         }
 
-        val allDone = subtaskIds.stream()
+        var allDone = subtaskIds.stream()
                 .map(subtasks::get)
                 .allMatch(subtask -> subtask != null && subtask.getStatus() == Status.DONE);
         if (allDone) {
@@ -51,7 +49,7 @@ public class InMemoryTaskManager implements TaskManager {
             return;
         }
 
-        val anyInProgress = subtaskIds.stream()
+        var anyInProgress = subtaskIds.stream()
                 .map(subtasks::get)
                 .anyMatch(subtask -> subtask != null && subtask.getStatus() == Status.IN_PROGRESS);
         if (anyInProgress) {
@@ -73,7 +71,7 @@ public class InMemoryTaskManager implements TaskManager {
     }
 
     @Override
-    public void updateTask(@NonNull Task task) {
+    public void updateTask(Task task) {
         if (task.getId() == null)
             throw new IllegalArgumentException("Ошибка updateTask: Task не имеет идентификатора");
 
@@ -81,12 +79,12 @@ public class InMemoryTaskManager implements TaskManager {
     }
 
     @Override
-    public void updateSubtask(@NonNull Subtask subtask) {
-        val subtaskId = subtask.getId();
+    public void updateSubtask(Subtask subtask) {
+        var subtaskId = subtask.getId();
         if (subtaskId == null)
             throw new IllegalArgumentException("Ошибка updateSubtask: Subtask не имеет идентификатора");
 
-        val epicId = subtask.getEpicId();
+        var epicId = subtask.getEpicId();
         if (epicId == null)
             throw new IllegalArgumentException("Ошибка updateSubtask: Subtask не имеет идентификатора Epic");
         if (!epics.containsKey(epicId))
@@ -98,8 +96,8 @@ public class InMemoryTaskManager implements TaskManager {
     }
 
     @Override
-    public void updateEpic(@NonNull Epic epic) {
-        val epicId = epic.getId();
+    public void updateEpic(Epic epic) {
+        var epicId = epic.getId();
         if (epicId == null)
             throw new IllegalArgumentException("Ошибка updateEpic: Epic не имеет идентификатора");
 
@@ -108,7 +106,7 @@ public class InMemoryTaskManager implements TaskManager {
 
     @Override
     public void removeTaskById(int taskId) {
-        val task = tasks.remove(taskId);
+        var task = tasks.remove(taskId);
         if (task == null)
             throw new IllegalArgumentException("Ошибка removeTask: Task не найден " + taskId);
 
@@ -117,12 +115,12 @@ public class InMemoryTaskManager implements TaskManager {
     }
 
     public void removeSubtaskById(int subtaskId) {
-        val subtask = subtasks.remove(subtaskId);
+        var subtask = subtasks.remove(subtaskId);
         if (subtask == null)
             throw new IllegalArgumentException("Ошибка removeSubtask: Subtask не найден " + subtaskId);
 
-        val epicId = subtask.getEpicId();
-        val epic = epics.get(epicId);
+        var epicId = subtask.getEpicId();
+        var epic = epics.get(epicId);
         if (epic == null)
             throw new RuntimeException("Ошибка removeSubtask: Epic не найден для подзадачи " + subtaskId);
 
@@ -135,7 +133,7 @@ public class InMemoryTaskManager implements TaskManager {
 
     @Override
     public void removeEpicById(int epicId) {
-        val epic = epics.remove(epicId);
+        var epic = epics.remove(epicId);
         if (epic == null)
             throw new IllegalArgumentException("Ошибка removeEpic: Epic не найден " + epicId);
 
@@ -152,7 +150,7 @@ public class InMemoryTaskManager implements TaskManager {
 
     @Override
     public Task getTaskById(int taskId) {
-        val task = tasks.get(taskId);
+        var task = tasks.get(taskId);
         if (task == null)
             throw new IllegalArgumentException("Ошибка getTask: Task не найден " + taskId);
 
@@ -163,7 +161,7 @@ public class InMemoryTaskManager implements TaskManager {
 
     @Override
     public Subtask getSubtaskById(int subtaskId) {
-        val subtask = subtasks.get(subtaskId);
+        var subtask = subtasks.get(subtaskId);
         if (subtask == null)
             throw new IllegalArgumentException("Ошибка getSubtask: Subtask не найден " + subtaskId);
 
@@ -173,23 +171,21 @@ public class InMemoryTaskManager implements TaskManager {
     }
 
     @Override
-    public Epic getEpicById(int epicId) {
-        val epic = epics.get(epicId);
-        if (epic == null)
-            throw new IllegalArgumentException("Ошибка getEpic: Epic не найден " + epicId);
-
-        historyManager.add(epic.clone());
-
+    public Epic getEpicById(int id) {
+        Epic epic = epics.get(id);
+        if (epic != null && epic.getId() != null) {
+            historyManager.add(epic);
+        }
         return epic;
     }
 
     @Override
-    public int createTask(@NonNull Task task) {
-        val taskId = task.getId();
+    public int createTask(Task task) {
+        var taskId = task.getId();
         if (taskId != null)
             throw new IllegalArgumentException("Ошибка createTask: Task уже имеет идентификатор");
 
-        val newId = generateUniqueId();
+        var newId = generateUniqueId();
         task.setId(newId);
         tasks.put(newId, task.clone());
 
@@ -197,18 +193,18 @@ public class InMemoryTaskManager implements TaskManager {
     }
 
     @Override
-    public int createSubtask(@NonNull Subtask subtask) {
-        val subtaskId = subtask.getId();
+    public int createSubtask(Subtask subtask) {
+        var subtaskId = subtask.getId();
         if (subtaskId != null)
             throw new IllegalArgumentException("Ошибка createSubtask: Subtask уже имеет идентификатор");
 
-        val epicId = subtask.getEpicId();
+        var epicId = subtask.getEpicId();
         if (epicId == null)
             throw new IllegalArgumentException("Ошибка createSubtask: Subtask не имеет идентификатора Epic");
         if (!epics.containsKey(subtask.getEpicId()))
             throw new IllegalArgumentException("Ошибка createSubtask: Epic не найден " + epicId);
 
-        val newId = generateUniqueId();
+        var newId = generateUniqueId();
         subtask.setId(newId);
         subtasks.put(newId, subtask);
         epics.get(epicId).addSubtaskId(newId);
@@ -218,12 +214,12 @@ public class InMemoryTaskManager implements TaskManager {
     }
 
     @Override
-    public int createEpic(@NonNull Epic epic) {
-        val epicId = epic.getId();
+    public int createEpic(Epic epic) {
+        var epicId = epic.getId();
         if (epicId != null)
             throw new IllegalArgumentException("Ошибка createEpic: Epic уже имеет идентификатор");
 
-        val newId = generateUniqueId();
+        var newId = generateUniqueId();
         epic.setId(newId);
         epics.put(newId, epic);
 
@@ -274,11 +270,11 @@ public class InMemoryTaskManager implements TaskManager {
 
     @Override
     public List<Subtask> getAllSubtasksByEpicId(int epicId) {
-        val epic = epics.get(epicId);
+        var epic = epics.get(epicId);
         if (epic == null)
             throw new IllegalArgumentException("Ошибка getAllSubtasksByEpicId: Epic не найден " + epicId);
 
-        val dependentSubtaskIds = epic.getDependentSubtaskIds();
+        var dependentSubtaskIds = epic.getDependentSubtaskIds();
         if (dependentSubtaskIds == null)
             return new ArrayList<>();
 

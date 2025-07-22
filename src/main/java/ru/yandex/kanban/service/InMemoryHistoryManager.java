@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import lombok.NonNull;
 import ru.yandex.kanban.issue.Task;
 
 /**
@@ -29,7 +28,7 @@ public class InMemoryHistoryManager implements HistoryManager {
     private Node tail;
 
     @Override
-    public void add(@NonNull Task task) {
+    public void add(Task task) {
         Integer id = task.getId();
         if (id == null)
             throw new IllegalArgumentException("Task id не должен быть null.");
