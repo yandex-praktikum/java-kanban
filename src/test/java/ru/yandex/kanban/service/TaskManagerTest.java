@@ -62,74 +62,74 @@ class TaskManagerTest {
 
     @Test
     void GetIssues() {
-        Task taken_task1 = taskManager.getTaskById(taskId1);
-        Task taken_task2 = taskManager.getTaskById(taskId2);
+        Task takenTask1 = taskManager.getTaskById(taskId1);
+        Task takenTask2 = taskManager.getTaskById(taskId2);
 
-        assertNotNull(taken_task1);
-        assertNotNull(taken_task2);
+        assertNotNull(takenTask1);
+        assertNotNull(takenTask2);
 
-        assertEquals("Task-1", taken_task1.getName());
-        assertEquals("Task-2", taken_task2.getName());
+        assertEquals("Task-1", takenTask1.getName());
+        assertEquals("Task-2", takenTask2.getName());
 
-        assertEquals(Status.NEW, taken_task1.getStatus());
-        assertEquals(Status.IN_PROGRESS, taken_task2.getStatus());
+        assertEquals(Status.NEW, takenTask1.getStatus());
+        assertEquals(Status.IN_PROGRESS, takenTask2.getStatus());
 
-        Subtask taken_subtask1 = taskManager.getSubtaskById(subtaskId1);
-        Subtask taken_subtask2 = taskManager.getSubtaskById(subtaskId2);
-        Subtask taken_subtask3 = taskManager.getSubtaskById(subtaskId3);
+        Subtask takenSubtask1 = taskManager.getSubtaskById(subtaskId1);
+        Subtask takenSubtask2 = taskManager.getSubtaskById(subtaskId2);
+        Subtask takenSubtask3 = taskManager.getSubtaskById(subtaskId3);
 
-        assertNotNull(taken_subtask1);
-        assertNotNull(taken_subtask2);
-        assertNotNull(taken_subtask3);
+        assertNotNull(takenSubtask1);
+        assertNotNull(takenSubtask2);
+        assertNotNull(takenSubtask3);
 
-        assertEquals("Subtask-1", taken_subtask1.getName());
-        assertEquals("Subtask-2", taken_subtask2.getName());
-        assertEquals("Subtask-3", taken_subtask3.getName());
+        assertEquals("Subtask-1", takenSubtask1.getName());
+        assertEquals("Subtask-2", takenSubtask2.getName());
+        assertEquals("Subtask-3", takenSubtask3.getName());
 
-        assertEquals(Status.NEW, taken_subtask1.getStatus());
-        assertEquals(Status.IN_PROGRESS, taken_subtask2.getStatus());
-        assertEquals(Status.DONE, taken_subtask3.getStatus());
+        assertEquals(Status.NEW, takenSubtask1.getStatus());
+        assertEquals(Status.IN_PROGRESS, takenSubtask2.getStatus());
+        assertEquals(Status.DONE, takenSubtask3.getStatus());
 
-        Epic taken_epic1 = taskManager.getEpicById(epicId1);
-        Epic taken_epic2 = taskManager.getEpicById(epicId2);
+        Epic takenEpic1 = taskManager.getEpicById(epicId1);
+        Epic takenEpic2 = taskManager.getEpicById(epicId2);
 
-        assertNotNull(taken_epic1);
-        assertNotNull(taken_epic2);
+        assertNotNull(takenEpic1);
+        assertNotNull(takenEpic2);
 
-        assertEquals("Epic-1", taken_epic1.getName());
-        assertEquals("Epic-2", taken_epic2.getName());
+        assertEquals("Epic-1", takenEpic1.getName());
+        assertEquals("Epic-2", takenEpic2.getName());
 
-        assertEquals(Status.IN_PROGRESS, taken_epic1.getStatus());
-        assertEquals(Status.DONE, taken_epic2.getStatus());
+        assertEquals(Status.IN_PROGRESS, takenEpic1.getStatus());
+        assertEquals(Status.DONE, takenEpic2.getStatus());
     }
 
     @Test
     void updateIssues() {
-        Task updated_task1 = new Task(taskId1, "Task Updated",
+        Task updatedTask1 = new Task(taskId1, "Task Updated",
                 "Desc Updated", Status.IN_PROGRESS);
-        taskManager.updateTask(updated_task1);
+        taskManager.updateTask(updatedTask1);
         Task fetched = taskManager.getTaskById(taskId1);
 
         assertNotNull(fetched);
         assertEquals("Task Updated", fetched.getName());
         assertEquals(Status.IN_PROGRESS, fetched.getStatus());
 
-        Subtask updated_subtask1 = new Subtask(epicId1, subtaskId1,
+        Subtask updatedSubtask1 = new Subtask(epicId1, subtaskId1,
                 "Subtask Updated", "Desc Updated", Status.DONE);
-        taskManager.updateSubtask(updated_subtask1);
-        Subtask fetched_subtask = taskManager.getSubtaskById(subtaskId1);
+        taskManager.updateSubtask(updatedSubtask1);
+        Subtask fetchedSubtask = taskManager.getSubtaskById(subtaskId1);
 
-        assertNotNull(fetched_subtask);
-        assertEquals("Subtask Updated", fetched_subtask.getName());
-        assertEquals(Status.DONE, fetched_subtask.getStatus());
+        assertNotNull(fetchedSubtask);
+        assertEquals("Subtask Updated", fetchedSubtask.getName());
+        assertEquals(Status.DONE, fetchedSubtask.getStatus());
 
-        Epic updated_epic1 = new Epic(epicId1, "Epic Updated", "Desc Updated");
-        taskManager.updateEpic(updated_epic1);
-        Epic fetched_epic = taskManager.getEpicById(epicId1);
+        Epic updatedEpic1 = new Epic(epicId1, "Epic Updated", "Desc Updated");
+        taskManager.updateEpic(updatedEpic1);
+        Epic fetchedEpic = taskManager.getEpicById(epicId1);
 
-        assertNotNull(fetched_epic);
-        assertEquals("Epic Updated", fetched_epic.getName());
-        assertEquals(Status.NEW, fetched_epic.getStatus());
+        assertNotNull(fetchedEpic);
+        assertEquals("Epic Updated", fetchedEpic.getName());
+        assertEquals(Status.NEW, fetchedEpic.getStatus());
     }
 
     @Test
