@@ -32,7 +32,7 @@ public interface TaskManager {
     void updateTask(@NonNull Task task);
 
     // f. Удаление по идентификатору.
-    Task removeTaskById(int taskId);
+    void removeTaskById(int taskId);
 
     // a. Получение списка всех задач.
     List<Epic> getAllEpics();
@@ -50,7 +50,7 @@ public interface TaskManager {
     void updateEpic(@NonNull Epic epic);
 
     // f. Удаление по идентификатору.
-    Epic removeEpicById(int epicId);
+    void removeEpicById(int epicId);
 
     // a. Получение списка всех задач.
     List<Subtask> getAllSubtasks();
@@ -68,7 +68,7 @@ public interface TaskManager {
     void updateSubtask(@NonNull Subtask subtask);
 
     // f. Удаление по идентификатору.
-    Subtask removeSubtaskById(int subtaskId);
+    void removeSubtaskById(int subtaskId);
 
     // Дополнительные методы:
     // a. Получение списка всех подзадач определённого эпика.

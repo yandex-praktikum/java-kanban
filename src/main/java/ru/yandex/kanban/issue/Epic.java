@@ -23,9 +23,6 @@ public class Epic extends Task implements Cloneable {
         if (Objects.equals(subtaskId, this.getId()))
             throw new IllegalArgumentException("addSubtaskId: Subtask не может быть Epic'ом: " + subtaskId);
 
-        if (dependentSubtaskIds.contains(subtaskId))
-            throw new IllegalArgumentException("addSubtaskId: Subtask уже существует: " + subtaskId);
-
         dependentSubtaskIds.add(subtaskId);
     }
 

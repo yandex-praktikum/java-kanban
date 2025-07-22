@@ -32,14 +32,13 @@ public class InMemoryTaskManager implements TaskManager {
     private final HistoryManager historyManager = Managers.getDefaultHistory();
 
     // Добавлена читаемость
-    private void refreshEpicStatusById(Integer epicId) {
+    private void refreshEpicStatusById(int epicId) {
         val epic = epics.get(epicId);
         if (epic == null)
             throw new RuntimeException("Ошибка refreshEpicStatusById: Epic не найден " + epicId);
 
         val subtaskIds = epic.getDependentSubtaskIds();
-
-        if (subtaskIds.isEmpty()) {
+        if (subtaskIds == null || subtaskIds.isEmpty()) {
             epic.setStatus(Status.NEW);
             return;
         }
@@ -88,6 +87,8 @@ public class InMemoryTaskManager implements TaskManager {
             throw new IllegalArgumentException("Ошибка updateSubtask: Subtask не имеет идентификатора");
 
         val epicId = subtask.getEpicId();
+        if (epicId == null)
+            throw new IllegalArgumentException("Ошибка updateSubtask: Subtask не имеет идентификатора Epic");
         if (!epics.containsKey(epicId))
             throw new RuntimeException("Ошибка updateSubtask: Epic " + epicId +
                     "не найден для Subtask " + subtaskId);
@@ -106,15 +107,16 @@ public class InMemoryTaskManager implements TaskManager {
     }
 
     @Override
-    public Task removeTaskById(int taskId) {
+    public void removeTaskById(int taskId) {
         val task = tasks.remove(taskId);
         if (task == null)
             throw new IllegalArgumentException("Ошибка removeTask: Task не найден " + taskId);
 
-        return task;
+        historyManager.remove(taskId);
+
     }
 
-    public Subtask removeSubtaskById(int subtaskId) {
+    public void removeSubtaskById(int subtaskId) {
         val subtask = subtasks.remove(subtaskId);
         if (subtask == null)
             throw new IllegalArgumentException("Ошибка removeSubtask: Subtask не найден " + subtaskId);
@@ -127,18 +129,25 @@ public class InMemoryTaskManager implements TaskManager {
         epic.removeSubtaskId(subtaskId);
         refreshEpicStatusById(epicId);
 
-        return subtask;
+        historyManager.remove(subtaskId);
+
     }
 
     @Override
-    public Epic removeEpicById(int epicId) {
+    public void removeEpicById(int epicId) {
         val epic = epics.remove(epicId);
         if (epic == null)
             throw new IllegalArgumentException("Ошибка removeEpic: Epic не найден " + epicId);
 
-       epic.getDependentSubtaskIds().forEach(subtasks::remove);
+        // Удаляем связанные подзадачи из хранилища и истории
+        epic.getDependentSubtaskIds().forEach(id -> {
+            subtasks.remove(id);
+            historyManager.remove(id);
+        });
 
-       return epic;
+        // Удаляем сам эпик из истории
+        historyManager.remove(epicId);
+
     }
 
     @Override
@@ -182,7 +191,7 @@ public class InMemoryTaskManager implements TaskManager {
 
         val newId = generateUniqueId();
         task.setId(newId);
-        tasks.put(newId, task);
+        tasks.put(newId, task.clone());
 
         return newId;
     }
@@ -222,10 +231,15 @@ public class InMemoryTaskManager implements TaskManager {
     }
 
     public void removeAllTasks() {
+        // Удаляем все задачи и их просмотры из истории
+        tasks.keySet().forEach(historyManager::remove);
         tasks.clear();
     }
 
     public void removeAllSubtasks() {
+        // Удаляем подзадачи из истории
+        subtasks.keySet().forEach(historyManager::remove);
+
         subtasks.clear();
         epics.values().forEach(epic -> {
             epic.getDependentSubtaskIds().clear();
@@ -235,6 +249,10 @@ public class InMemoryTaskManager implements TaskManager {
 
     @Override
     public void removeAllEpics() {
+        // Удаляем все подзадачи и эпики из истории
+        subtasks.keySet().forEach(historyManager::remove);
+        epics.keySet().forEach(historyManager::remove);
+
         subtasks.clear();
         epics.clear();
     }
@@ -256,11 +274,18 @@ public class InMemoryTaskManager implements TaskManager {
 
     @Override
     public List<Subtask> getAllSubtasksByEpicId(int epicId) {
-        if (!epics.containsKey(epicId))
+        val epic = epics.get(epicId);
+        if (epic == null)
             throw new IllegalArgumentException("Ошибка getAllSubtasksByEpicId: Epic не найден " + epicId);
 
-        return epics.get(epicId).getDependentSubtaskIds().stream()
+        val dependentSubtaskIds = epic.getDependentSubtaskIds();
+        if (dependentSubtaskIds == null)
+            return new ArrayList<>();
+
+        return dependentSubtaskIds.stream()
                 .map(subtasks::get)
+                .filter(Objects::nonNull)
+                .map(Subtask::clone)
                 .collect(Collectors.toList());
     }
 

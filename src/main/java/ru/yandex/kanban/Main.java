@@ -10,131 +10,87 @@ import ru.yandex.kanban.utility.Managers;
 
 public class Main {
     public static void main(String[] args) {
+        System.out.println("=== Пользовательский сценарий (необязательно) ===\n");
+
         val taskManager = Managers.getDefault();
 
-        /*
-         * Нужно реализовать тестирование из тз:
-         * - Создайте 2 задачи, один эпик с 2 подзадачами, а другой эпик с 1 подзадачей.
-         * - Распечатайте списки эпиков, задач и подзадач, через `System.out.println(..)`
-         * - Измените статусы созданных объектов, распечатайте. Проверьте, что статус задачи и подзадачи сохранился, а статус эпика рассчитался по статусам подзадач.
-         * - И, наконец, попробуйте удалить одну из задач и один из эпиков.
-         */
+        // 1. Создайте две задачи, эпик с тремя подзадачами и эпик без подзадач
+        System.out.println("1. Создание задач:");
 
-        // Создайте 2 задачи,
-        int taskId0 = taskManager.createTask(new Task("Task-0", "Task-0", Status.NEW));
-        int taskId1 = taskManager.createTask(new Task("Task-1", null, Status.NEW));
+        Task task1 = new Task("Задача 1", "Первая задача", Status.NEW);
+        Task task2 = new Task("Задача 2", "Вторая задача", Status.IN_PROGRESS);
+        int task1Id = taskManager.createTask(task1);
+        int task2Id = taskManager.createTask(task2);
 
-        // один эпик с 2 подзадачам,
-        int epicId2 = taskManager.createEpic(new Epic("Epic-2", "Epic-2"));
-        int subtaskId3 = taskManager.createSubtask(new Subtask(epicId2,
-                "Subtask-3", "Subtask-3", Status.NEW));
-        int subtaskId4 = taskManager.createSubtask(new Subtask(epicId2,
-                "Subtask-4", "Subtask-4", Status.NEW));
+        Epic epicWithSubtasks = new Epic("Эпик с подзадачами", "Эпик с тремя подзадачами");
+        int epicWithSubtasksId = taskManager.createEpic(epicWithSubtasks);
 
-        // а другой эпик с 1 подзадачей.
-        int epicId5 = taskManager.createEpic(new Epic("Epic-5", "Epic-5"));
-        int subtaskId6 = taskManager.createSubtask(new Subtask(epicId5,
-                "Subtask-6", "Subtask-6", Status.NEW));
+        Subtask subtask1 = new Subtask(epicWithSubtasksId, "Подзадача 1", "Первая подзадача",
+                Status.NEW);
+        Subtask subtask2 = new Subtask(epicWithSubtasksId, "Подзадача 2", "Вторая подзадача",
+                Status.IN_PROGRESS);
+        Subtask subtask3 = new Subtask(epicWithSubtasksId, "Подзадача 3", "Третья подзадача",
+                Status.DONE);
+        int subtask1Id = taskManager.createSubtask(subtask1);
+        int subtask2Id = taskManager.createSubtask(subtask2);
+        int subtask3Id = taskManager.createSubtask(subtask3);
 
-        // Распечатайте списки эпиков,
-        // задач и подзадач,
-        // и подзадач через `System.out.println(..)`.
-        System.out.println("""
-                Распечатайте списки эпиков,
-                задач и подзадач,
-                и подзадач через `System.out.println(..)`.
-                """
-        );
-        printAllTasks(taskManager);
+        Epic epicEmpty = new Epic("Пустой эпик", "Эпик без подзадач");
+        int epicEmptyId = taskManager.createEpic(epicEmpty);
 
-        // Измените статусы созданных объектов
-        System.out.println("Измените статусы созданных объектов");
-        taskManager.updateTask(new Task(taskId0, "Task-0", "Task-0", Status.IN_PROGRESS));
-        taskManager.updateTask(new Task(taskId1, "Task-1", "Task-1", Status.DONE));
-        taskManager.updateSubtask(new Subtask(epicId2, subtaskId3, "Subtask-3", "Subtask-3", Status.DONE));
-        taskManager.updateSubtask(new Subtask(epicId2, subtaskId4, "Subtask-4", "Subtask-4", Status.IN_PROGRESS));
-        taskManager.updateSubtask(new Subtask(epicId5, subtaskId6, "Subtask-6", "Subtask-6", Status.DONE));
+        System.out.println("Созданы: 2 задачи, 1 эпик с 3 подзадачами, 1 пустой эпик\n");
 
-        // Распечатайте.
-        System.out.println("Распечатайте.");
-        printAllTasks(taskManager);
+        // 2. Запросите созданные задачи несколько раз в разном порядке
+        System.out.println("2. Запрос задач в разном порядке:");
 
-        // Проверьте, что статус задачи
-        System.out.println("Проверьте, что статус задачи");
-        if (taskManager.getTaskById(taskId0).getStatus() != Status.IN_PROGRESS) {
-            throw new IllegalStateException("Неверно обновился статус задачи");
-        }
-        if (taskManager.getTaskById(taskId1).getStatus() != Status.DONE) {
-            throw new IllegalStateException("Неверно обновился статус задачи");
-        }
-        // и подзадачи сохранился,
-        System.out.println("и подзадачи сохранился,");
-        if (taskManager.getSubtaskById(subtaskId3).getStatus() != Status.DONE) {
-            throw new IllegalStateException("Неверно обновился статус подзадачи");
-        }
-        if (taskManager.getSubtaskById(subtaskId4).getStatus() != Status.IN_PROGRESS) {
-            throw new IllegalStateException("Неверно обновился статус подзадачи");
-        }
-        if (taskManager.getSubtaskById(subtaskId6).getStatus() != Status.DONE) {
-            throw new IllegalStateException("Неверно обновился статус подзадачи");
-        }
-        // а статус эпика рассчитался по статусам подзадач.
-        System.out.println("а статус эпика рассчитался по статусам подзадач.");
-        if (taskManager.getEpicById(epicId2).getStatus() != Status.IN_PROGRESS) {
-            throw new IllegalStateException("Неверно обновился статус эпика");
-        }
-        if (taskManager.getEpicById(epicId5).getStatus() != Status.DONE) {
-            throw new IllegalStateException("Неверно обновился статус эпика");
-        }
+        System.out.println("Первый раунд запросов:");
+        taskManager.getTaskById(task1Id);
+        taskManager.getEpicById(epicWithSubtasksId);
+        taskManager.getSubtaskById(subtask2Id);
+        taskManager.getTaskById(task2Id);
+        printHistory(taskManager, "После первого раунда");
 
-        taskManager.getEpicById(2);
-        taskManager.getEpicById(2);
+        System.out.println("Второй раунд запросов:");
+        taskManager.getSubtaskById(subtask1Id);
+        taskManager.getTaskById(task1Id); // Повторный запрос
+        taskManager.getSubtaskById(subtask3Id);
+        taskManager.getEpicById(epicEmptyId);
+        printHistory(taskManager, "После второго раунда");
 
-        // И, наконец, попробуйте удалить одну из задач
-        System.out.println("И, наконец, попробуйте удалить одну из задач");
-        taskManager.removeTaskById(taskId0);
-        // и один из эпиков.
-        System.out.println("и один из эпиков.");
-        taskManager.removeEpicById(epicId5);
+        System.out.println("Третий раунд запросов:");
+        taskManager.getEpicById(epicWithSubtasksId); // Повторный запрос
+        taskManager.getSubtaskById(subtask2Id); // Повторный запрос
+        taskManager.getTaskById(task2Id); // Повторный запрос
+        printHistory(taskManager, "После третьего раунда");
 
-        // Смотрим, что осталось.
-        System.out.println("Смотрим, что осталось.");
-        printAllTasks(taskManager);
+        // 3. Удалите задачу, которая есть в истории
+        System.out.println("3. Удаление задачи из истории:");
+        System.out.println("Удаляем задачу с ID: " + task1Id);
+        taskManager.removeTaskById(task1Id);
+        printHistory(taskManager, "После удаления задачи");
 
-        System.out.println("""
-                Ответ:
-                Проверено. Все отработало штатно
-                """);
+        // 4. Удалите эпик с тремя подзадачами
+        System.out.println("4. Удаление эпика с подзадачами:");
+        System.out.println("Удаляем эпик с ID: " + epicWithSubtasksId + " и все его подзадачи");
+        taskManager.removeEpicById(epicWithSubtasksId);
+        printHistory(taskManager, "После удаления эпика с подзадачами");
 
-        System.out.println("Все вычистили");
-
-        taskManager.removeAllTasks();
-        taskManager.removeAllEpics();
-
-        printAllTasks(taskManager);
+        System.out.println("=== Пользовательский сценарий завершен ===");
     }
 
-    private static void printAllTasks(TaskManager manager) {
-        System.out.println("Задачи:");
-        for (Task task : manager.getAllTasks()) {
-            System.out.println(task);
-        }
-        System.out.println("Эпики и подзадачи:");
-        for (Task epic : manager.getAllEpics()) {
-            System.out.println(epic);
-
-            for (Task task : manager.getAllSubtasksByEpicId(epic.getId())) {
-                System.out.println("--> " + task);
+    private static void printHistory(TaskManager manager, String title) {
+        System.out.println("\n--- " + title + " ---");
+        System.out.println("История просмотров:");
+        var history = manager.getHistory();
+        if (history.isEmpty())
+            System.out.println("  История пуста");
+        else {
+            for (int i = 0; i < history.size(); i++) {
+                Task task = history.get(i);
+                System.out.println("  " + (i + 1) + ". " + task.getClass().getSimpleName() +
+                        " ID=" + task.getId() + " \"" + task.getName() + "\"");
             }
         }
-        System.out.println("Подзадачи:");
-        for (Task subtask : manager.getAllSubtasks()) {
-            System.out.println(subtask);
-        }
-
-        System.out.println("История:");
-        for (Task task : manager.getHistory()) {
-            System.out.println(task);
-        }
+        System.out.println("Всего в истории: " + history.size() + " элементов\n");
     }
 }
