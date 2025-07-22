@@ -61,7 +61,7 @@ class TaskManagerTest {
     }
 
     @Test
-    void GetIssues() {
+    void getIssues() {
         Task takenTask1 = taskManager.getTaskById(taskId1);
         Task takenTask2 = taskManager.getTaskById(taskId2);
 
