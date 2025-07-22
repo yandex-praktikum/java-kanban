@@ -177,11 +177,10 @@ class HistoryManagerTest {
     @Test
     void addTaskWithNullId_throwsException() {
         Task task = new Task(null, "task", "desc", Status.NEW);
-        
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () ->
-            historyManager.add(task)
+                historyManager.add(task)
         );
-        
+
         assertEquals("Task id не должен быть null.", exception.getMessage());
     }
 }
