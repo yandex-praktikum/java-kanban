@@ -1,10 +1,9 @@
 package ru.yandex.kanban.issue;
 
-import lombok.Getter;
-import lombok.NonNull;
-import lombok.Setter;
-
 import java.util.Objects;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.NonNull;
 
 @Getter
 @Setter
