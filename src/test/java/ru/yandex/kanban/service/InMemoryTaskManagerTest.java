@@ -176,7 +176,7 @@ class InMemoryTaskManagerTest {
 
         // Проверяем, что у эпика осталась только одна подзадача
         assertEquals(1, taskManager.getAllSubtasksByEpicId(epicId).size());
-        assertEquals(subtask2Id, taskManager.getAllSubtasksByEpicId(epicId).get(0).getId());
+        assertEquals(subtask2Id, taskManager.getAllSubtasksByEpicId(epicId).getFirst().getId());
     }
 
     @Test
@@ -199,7 +199,7 @@ class InMemoryTaskManagerTest {
 
         // Проверяем, что задача удалена из истории
         assertEquals(1, taskManager.getHistory().size());
-        assertEquals(task2Id, taskManager.getHistory().get(0).getId());
+        assertEquals(task2Id, taskManager.getHistory().getFirst().getId());
     }
 
     @Test
@@ -285,7 +285,7 @@ class InMemoryTaskManagerTest {
 
         // Проверяем историю - должна быть только последняя версия
         assertEquals(1, taskManager.getHistory().size());
-        Task historyTask = taskManager.getHistory().get(0);
+        Task historyTask = taskManager.getHistory().getFirst();
         assertEquals("Версия 2", historyTask.getName());
         assertEquals("Описание 2", historyTask.getDescription());
         assertEquals(Status.IN_PROGRESS, historyTask.getStatus());

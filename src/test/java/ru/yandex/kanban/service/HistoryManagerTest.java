@@ -41,9 +41,9 @@ class HistoryManagerTest {
         // В истории должна остаться только последняя версия задачи
         assertEquals(1, history.size());
 
-        assertEquals("Новое имя", history.get(0).getName());
-        assertEquals("Новое описание", history.get(0).getDescription());
-        assertEquals(Status.DONE, history.get(0).getStatus());
+        assertEquals("Новое имя", history.getFirst().getName());
+        assertEquals("Новое описание", history.getFirst().getDescription());
+        assertEquals(Status.DONE, history.getFirst().getStatus());
     }
 
     @Test
@@ -117,7 +117,7 @@ class HistoryManagerTest {
 
         List<Task> history = historyManager.getHistory();
         assertEquals(1, history.size());
-        assertEquals(1, history.get(0).getId());
+        assertEquals(1, history.getFirst().getId());
     }
 
     @Test
@@ -178,9 +178,9 @@ class HistoryManagerTest {
     void addTaskWithNullId_throwsException() {
         Task task = new Task(null, "task", "desc", Status.NEW);
         
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
-            historyManager.add(task);
-        });
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () ->
+            historyManager.add(task)
+        );
         
         assertEquals("Task id не должен быть null.", exception.getMessage());
     }
