@@ -25,7 +25,7 @@ class InMemoryTaskManagerTest {
     void setUp() {
         taskManager = Managers.getDefault();
     }
-    
+
     @Test
     void createAndFindTaskById() {
         Task task1 = new Task("Задача 1", "Задача 1", Status.IN_PROGRESS);
@@ -74,13 +74,13 @@ class InMemoryTaskManagerTest {
 
 
         // Создаём задачу через createTask
-        Task _task0 = new Task("_task0", "_task0", Status.NEW);
-        Integer _task0Id = taskManager.createTask(_task0);
+        Task task01 = new Task("task01", "task01", Status.NEW);
+        Integer task01Id = taskManager.createTask(task01);
         // Проверяем, что задача добавилась
-        assertEquals(_task0, taskManager.getTaskById(_task0Id));
+        assertEquals(task01, taskManager.getTaskById(task01Id));
 
         // Проверяем, что новый id сгенерирован с учетом id = 0
-        assertNotEquals(0, _task0Id);
+        assertNotEquals(0, task01Id);
 
     }
 
@@ -102,13 +102,13 @@ class InMemoryTaskManagerTest {
     @Test
     void epicNotChangeAfterAddingToManager() {
         Epic orig = new Epic("EpicName", "EpicDesc");
-        Epic save_orig = orig.clone();
+        Epic saveOrig = orig.clone();
 
         int id = taskManager.createEpic(orig);
         Epic fromManager = taskManager.getEpicById(id);
 
-        assertEquals(save_orig.getName(), fromManager.getName(), "Имя эпика изменилось");
-        assertEquals(save_orig.getDescription(), fromManager.getDescription(), "Описание эпика изменилось");
+        assertEquals(saveOrig.getName(), fromManager.getName(), "Имя эпика изменилось");
+        assertEquals(saveOrig.getDescription(), fromManager.getDescription(), "Описание эпика изменилось");
         assertNotNull(fromManager.getId(), "ID эпика не установлен");
         // Для эпика можно проверить, что список подзадач пустой
         assertTrue(fromManager.getDependentSubtaskIds().isEmpty(), "Список подзадач эпика не пуст после добавления");
