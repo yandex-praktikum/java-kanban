@@ -1,11 +1,8 @@
-package practicum.task;
+package ru.practicum.task;
 
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
-
 import ru.practicum.enums.Status;
-import ru.practicum.task.Task;
+import static org.junit.jupiter.api.Assertions.*;
 
 class TaskTest {
 

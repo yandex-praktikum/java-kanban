@@ -1,9 +1,6 @@
-package practicum.manager;
+package ru.practicum.manager;
 
 import org.junit.jupiter.api.Test;
-import ru.practicum.manager.InMemoryHistoryManager;
-import ru.practicum.manager.InMemoryTaskManager;
-import ru.practicum.manager.Managers;
 
 import static org.junit.jupiter.api.Assertions.*;
 

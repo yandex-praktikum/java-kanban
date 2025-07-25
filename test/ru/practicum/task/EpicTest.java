@@ -1,4 +1,4 @@
-package practicum.task;
+package ru.practicum.task;
 
 import org.junit.jupiter.api.Test;
 import ru.practicum.enums.Status;

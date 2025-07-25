@@ -1,9 +1,7 @@
-package practicum.manager;
+package ru.practicum.manager;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import ru.practicum.manager.HistoryManager;
-import ru.practicum.manager.Managers;
 import ru.practicum.task.Task;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
