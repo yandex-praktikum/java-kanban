@@ -2,14 +2,12 @@ package test.java.ru.practicum.manager;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import ru.practicum.enums.Status;
 import ru.practicum.manager.Managers;
 import ru.practicum.manager.TaskManager;
 import ru.practicum.task.Task;
 import ru.practicum.task.Subtask;
 import ru.practicum.task.Epic;
 
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
