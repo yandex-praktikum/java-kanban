@@ -1,4 +1,4 @@
-package test.java.ru.practicum.manager;
+package practicum.manager;
 
 import org.junit.jupiter.api.Test;
 import ru.practicum.manager.InMemoryHistoryManager;

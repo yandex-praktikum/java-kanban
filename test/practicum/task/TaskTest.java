@@ -1,4 +1,4 @@
-package test.java.ru.practicum.task;
+package practicum.task;
 
 import org.junit.jupiter.api.Test;
 
