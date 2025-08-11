@@ -1,13 +1,9 @@
 package ru.yandex.kanban.issue;
 
-import lombok.Getter;
-import lombok.NonNull;
-
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
-@Getter
 public class Epic extends Task implements Cloneable {
     private final Set<Integer> dependentSubtaskIds = new HashSet<>();
 
@@ -19,21 +15,25 @@ public class Epic extends Task implements Cloneable {
         super(id, name, description, Status.NEW);
     }
 
-    public void addSubtaskId(@NonNull Integer subtaskId) {
-        if (Objects.equals(subtaskId, this.getId()))
-            throw new IllegalArgumentException("addSubtaskId: Subtask не может быть Epic'ом: " + subtaskId);
+    public Set<Integer> getDependentSubtaskIds() {
+        return dependentSubtaskIds;
+    }
 
-        if (dependentSubtaskIds.contains(subtaskId))
-            throw new IllegalArgumentException("addSubtaskId: Subtask уже существует: " + subtaskId);
+    public void addSubtaskId(Integer subtaskId) {
+        if (Objects.equals(subtaskId, this.getId()))
+            throw new IllegalArgumentException("addSubtaskId: Subtask не может быть Epic'ом: "
+                    + subtaskId);
 
         dependentSubtaskIds.add(subtaskId);
     }
 
-    public void removeSubtaskId(@NonNull Integer subtaskId) {
-        if (dependentSubtaskIds.contains(subtaskId))
+    public void removeSubtaskId(Integer subtaskId) {
+        if (dependentSubtaskIds.contains(subtaskId)) {
             dependentSubtaskIds.remove(subtaskId);
-        else
-            throw new IllegalArgumentException("removeSubtaskId: Subtask для удаления не найден " + subtaskId);
+        } else {
+            throw new IllegalArgumentException("removeSubtaskId: Subtask для удаления не найден "
+                    + subtaskId);
+        }
 
     }
 

@@ -1,20 +1,20 @@
 package ru.yandex.kanban.issue;
 
-import lombok.Getter;
-import lombok.NonNull;
-
-@Getter
 public class Subtask extends Task implements Cloneable {
     private final Integer epicId;
 
-    public Subtask(Integer epicId, Integer id, String name, String description, @NonNull Status status) {
+    public Subtask(Integer epicId, Integer id, String name, String description, Status status) {
         super(id, name, description, status);
         this.epicId = epicId;
     }
 
-    public Subtask(Integer epicId, String name, String description, @NonNull Status status) {
+    public Subtask(Integer epicId, String name, String description, Status status) {
         super(name, description, status);
         this.epicId = epicId;
+    }
+
+    public Integer getEpicId() {
+        return epicId;
     }
 
     @Override

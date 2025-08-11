@@ -17,6 +17,7 @@ class TaskTest {
     void setUp() {
         taskManager = Managers.getDefault();
     }
+
     /**
      * 1. проверьте, что экземпляры класса Task равны друг другу, если равен их id;
      */

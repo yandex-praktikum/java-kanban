@@ -1,6 +1,5 @@
 package ru.yandex.kanban.service;
 
-import lombok.NonNull;
 import ru.yandex.kanban.issue.Epic;
 import ru.yandex.kanban.issue.Subtask;
 import ru.yandex.kanban.issue.Task;
@@ -26,13 +25,13 @@ public interface TaskManager {
     Task getTaskById(int taskId);
 
     // d. Создание. Сам объект должен передаваться в качестве параметра.
-    int createTask(@NonNull Task task);
+    int createTask(Task task);
 
     // e. Обновление. Новая версия объекта с верным идентификатором передаётся в виде параметра.
-    void updateTask(@NonNull Task task);
+    void updateTask(Task task);
 
     // f. Удаление по идентификатору.
-    Task removeTaskById(int taskId);
+    void removeTaskById(int taskId);
 
     // a. Получение списка всех задач.
     List<Epic> getAllEpics();
@@ -44,13 +43,13 @@ public interface TaskManager {
     Epic getEpicById(int epicId);
 
     // d. Создание. Сам объект должен передаваться в качестве параметра.
-    int createEpic(@NonNull Epic epic);
+    int createEpic(Epic epic);
 
     // e. Обновление. Новая версия объекта с верным идентификатором передаётся в виде параметра.
-    void updateEpic(@NonNull Epic epic);
+    void updateEpic(Epic epic);
 
     // f. Удаление по идентификатору.
-    Epic removeEpicById(int epicId);
+    void removeEpicById(int epicId);
 
     // a. Получение списка всех задач.
     List<Subtask> getAllSubtasks();
@@ -62,13 +61,13 @@ public interface TaskManager {
     Subtask getSubtaskById(int subtaskId);
 
     // d. Создание. Сам объект должен передаваться в качестве параметра.
-    int createSubtask(@NonNull Subtask subtask);
+    int createSubtask(Subtask subtask);
 
     // e. Обновление. Новая версия объекта с верным идентификатором передаётся в виде параметра.
-    void updateSubtask(@NonNull Subtask subtask);
+    void updateSubtask(Subtask subtask);
 
     // f. Удаление по идентификатору.
-    Subtask removeSubtaskById(int subtaskId);
+    void removeSubtaskById(int subtaskId);
 
     // Дополнительные методы:
     // a. Получение списка всех подзадач определённого эпика.
